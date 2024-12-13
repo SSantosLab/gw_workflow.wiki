@@ -1,0 +1,41 @@
+- Get situated
+    - [ ]  Navigate to O4
+        - `O4` or `cd /data/des70.a/data/desgw/O4`
+    - [ ]  Navigate to event directory
+        - `cd {trigger_id}`
+    - [ ]  Navigate to gw workflow, or clone it
+        - `cd gw_workflow`  or
+        - `git clone https://github.com/SSantosLab/gw_workflow.git`
+- Processing setup
+    - [ ]  Edit `dagmaker.rc`
+        - Update the season number for the relevant
+        - update DO_HEADER_CHECK to be 1 always
+    - [ ]  Amend `getExposureInfo.py`
+        - Update the psycopg2 connection to
+            - host: [des90.fnal.gov](http://des90.fnal.gov/)
+            - password: can be found by looking in `~/.desservices.ini` under the `[db-fnal]` block
+            - port: 5442
+    - [ ]  Run `desgw_nora` to activate the container where we run the processing pipeline
+    - [ ]  Run `getExposureInfo.sh`
+        - You can run the above with an `&` afterward to push it to the background
+- Run `DAGMaker.sh`
+    - [ ]  `./DAGMaker.sh {exposure_id} &> dagmaker_{exposure_id}.out &`
+        - Can only run 15 DAGMaker scripts at a time on one machine, so it is quite useful to run a tmux session with logins on several DES machines
+        - Verify `DAGMaker.sh` ran adequately
+            - Check the final line of the `dagmaker_{exposure_id}.out` file. It should read as a `jobsub_submit_dag -G des --role=desgw --need-storage-modify /des/persistent/gw/exp --need-storage-modify /des/persistent/gw/forcephoto file://desgw_pipeline_{exposure_id}.dag &> jobsub_{exposure_id}.out &`
+- Submit your jobs - you can only do this on des70
+    - [ ]  Navigate to the `gw_workflow` directory for your event
+    - [ ]  No limit on number of jobs you can submit to des70
+        - `jobsub_submit_dag -G des --role=desgw --need-storage-modify /des/persistent/gw/exp --need-storage-modify /des/persistent/gw/forcephoto file://desgw_pipeline_{exposure_id}.dag &> jobsub_{exposure_id}.out &`
+- Monitor your jobs
+    - Monitor your jobs from des70
+        - From the command line, `jobsub_q -G des --constraint 'Owner=="desgw"&&regexp("dp1550",Args)’`
+    - Monitor your jobs on kibana
+        - Go to the job dashboard [[here](https://www.notion.so/FNAL-PW-s-8b5cc613881d41a7ad01fe38d28c27be?pvs=21)](https://www.notion.so/FNAL-PW-s-8b5cc613881d41a7ad01fe38d28c27be?pvs=21)
+        - Enter the following on the search query: `jobsub_q -G des --constraint 'Owner=="desgw"&&regexp("dp1550",Args)’`
+- Navigate to pnfs to check on the status of search image processing
+    - `ls /pnfs/des/persistent/gw/exp/{night_obs}/{exp_id}/dp{season_num}/`
+        - This will give you the processed exposures in a given season for a given exposure id
+    - `ls /pnfs/des/persistent/gw/exp/{night_obs}/{exp_id}/dp{season_num}/*_*/*.gz | wc -l`
+        - This will return the number of processed .fits files for that exposure number, and count the total number
+        - If you process the full focal plane, there should be 59 total `.gz` files
