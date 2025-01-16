@@ -16,7 +16,7 @@ These instructions show how to run the notebook provided to check and plot the r
 
   * This step may differ if you are using Windows OS, but I think it works the same way as any normal ssh command
 
-  * If there is already a Jupyter server running on your current DES machine, the port 9999 may already be in use (Jupyter will warn you about this on startup in the original terminal window). In this case, this command may cause errors at some point. If this happens, change the 9999s to 10000s in this command, as Jupyter will automatically increment the port number by 1.
+  * If there is already a Jupyter server running on your current DES machine, the port 9999 may already be in use (Jupyter will warn you about this on startup in the original terminal window). In this case, this command may cause errors at some point. If this happens, change every 9999 to 10000 in this command, as Jupyter will automatically increment the port number by 1.
 
 * In the original terminal window, it may take some time for the Jupyter server to be ready. Once it is ready, it will say "To access the server, open this file in a browser, or copy and paste one of these URLs:". Copy and Paste the URL given into a web browser, as indicated.
 
