@@ -24,7 +24,7 @@ These instructions show how to run the notebook provided to check and plot the r
 
 * Your web browser will open and show the JobHelper directory in Jupyter. Doubleclick `jobHelper.ipynb` and it will open in a new tab.
 
-The notebook itself should require very little editing, if at all. Run each cell using Shift+Enter. Alternatively, in the Jupyter menu bar, use `Run > Run all cells`.
+The notebook itself should require very little editing, if at all. Run each cell using Shift+Enter. Alternatively, in the Jupyter menu bar, use `Run > Run All Cells`.
 
 There are some plots in the notebook. The first one shows a histogram of templates based on how many CCDs have completed Single Epoch Processing for each template. The second plot shows histograms of search exposures, based on how many of their CCDs have `*.gz` files or `*.FAIL` files. The third plot breaks down the types of failure modes which are given in the above `*.FAIL` files.
 
